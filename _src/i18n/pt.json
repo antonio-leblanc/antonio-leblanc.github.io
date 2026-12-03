@@ -1,10 +1,10 @@
 {
   "LANG": "pt-BR",
   "URL": "https://antonioleblanc.com/pt/",
-  "TITLE": "Antonio Leblanc — engenheiro de IA",
+  "TITLE": "Antonio Leblanc — IA com propósito",
   "META_DESCRIPTION": "Antonio Leblanc — Senior AI Engineer na TRM Labs. Antes, cofundador e CTO da 1.5°C, onde construí uma plataforma de IA contra incêndios florestais.",
   "OG_DESCRIPTION": "Senior AI Engineer na TRM Labs. Antes, cofundador e CTO da 1.5°C, onde construí uma plataforma de IA contra incêndios florestais.",
-  "OG_IMAGE": "https://antonioleblanc.com/assets/images/og/home-pt.jpg?v=3",
+  "OG_IMAGE": "https://antonioleblanc.com/assets/images/og/home-pt.jpg?v=4",
   "JSONLD_KNOWS_ABOUT": [
     "Detecção de incêndios florestais",
     "IA para resiliência climática",
@@ -13,8 +13,8 @@
     "Sistemas de agentes"
   ],
   "EYEBROW": "Rio de Janeiro",
-  "H1_SOFT": "Coloco IA pra rodar onde errar custa caro.",
-  "H1_HARD": "Hoje na TRM Labs; antes, incêndios florestais na 1.5°C.",
+  "H1_SOFT": "IA com propósito.",
+  "H1_HARD": "Hoje na TRM Labs, contra crime financeiro em blockchain; antes, incêndios florestais na 1.5°C.",
   "LOG_ARIA": "Trajetória",
   "TL_2019": "Entrei na <a href=\"https://umgrauemeio.com/\" target=\"_blank\" rel=\"noopener\" class=\"u\">1.5°C</a> como estagiário. No ano seguinte, precisei assumir como CTO quando o engenheiro fundador saiu.",
   "TL_2023": "Captamos R$ 18 milhões. Fiz a defesa técnica junto aos investidores.",

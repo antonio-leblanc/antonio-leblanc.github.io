@@ -1,10 +1,10 @@
 {
   "LANG": "en",
   "URL": "https://antonioleblanc.com/",
-  "TITLE": "Antonio Leblanc — AI engineer",
+  "TITLE": "Antonio Leblanc — AI with a mission",
   "META_DESCRIPTION": "Antonio Leblanc — Senior AI Engineer at TRM Labs. Before that, co-founder and CTO of 1.5°C, where I built a wildfire AI platform.",
   "OG_DESCRIPTION": "Senior AI Engineer at TRM Labs. Before that, co-founder and CTO of 1.5°C, where I built a wildfire AI platform.",
-  "OG_IMAGE": "https://antonioleblanc.com/assets/images/og/home-en.jpg?v=3",
+  "OG_IMAGE": "https://antonioleblanc.com/assets/images/og/home-en.jpg?v=4",
   "JSONLD_KNOWS_ABOUT": [
     "Wildfire detection",
     "AI for climate resilience",
@@ -13,8 +13,8 @@
     "Agentic systems"
   ],
   "EYEBROW": "Rio de Janeiro",
-  "H1_SOFT": "I put AI to work where mistakes are expensive.",
-  "H1_HARD": "Now at TRM Labs; before that, wildfires at 1.5°C.",
+  "H1_SOFT": "AI with a mission.",
+  "H1_HARD": "Now at TRM Labs, fighting crypto crime; before that, wildfires at 1.5°C.",
   "LOG_ARIA": "Track record",
   "TL_2019": "Joined <a href=\"https://umgrauemeio.com/\" target=\"_blank\" rel=\"noopener\" class=\"u\">1.5°C</a> as an intern. A year later, I had to step into the CTO role when the founding engineer left.",
   "TL_2023": "Closed our investment round. I led the technical case with investors.",
