@@ -7,9 +7,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Antonio Leblanc — Engenheiro de IA, IA contra incêndios e sistemas de agentes em produção</title>
+<title>Antonio Leblanc — engenheiro de IA</title>
 <meta name="author" content="Antonio Leblanc">
-<meta name="description" content="Antonio Leblanc — Senior AI Engineer na TRM Labs. Antes, cofundador e CTO da 1.5°C, onde construí uma plataforma de IA que protege 40 milhões de hectares contra incêndios florestais.">
+<meta name="description" content="Antonio Leblanc — Senior AI Engineer na TRM Labs. Antes, cofundador e CTO da 1.5°C, onde construí uma plataforma de IA contra incêndios florestais.">
 <link rel="canonical" href="https://antonioleblanc.com/pt/">
 <link rel="alternate" hreflang="en" href="https://antonioleblanc.com/">
 <link rel="alternate" hreflang="pt-br" href="https://antonioleblanc.com/pt/">
@@ -21,14 +21,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://antonioleblanc.com/pt/">
 <meta property="og:title" content="Antonio Leblanc">
-<meta property="og:description" content="Senior AI Engineer na TRM Labs. Antes, cofundador e CTO da 1.5°C, onde construí uma plataforma de IA que protege 40 milhões de hectares contra incêndios florestais.">
-<meta property="og:image" content="https://antonioleblanc.com/assets/images/og/home-pt.jpg?v=2">
+<meta property="og:description" content="Senior AI Engineer na TRM Labs. Antes, cofundador e CTO da 1.5°C, onde construí uma plataforma de IA contra incêndios florestais.">
+<meta property="og:image" content="https://antonioleblanc.com/assets/images/og/home-pt.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Antonio Leblanc">
-<meta name="twitter:description" content="Senior AI Engineer na TRM Labs. Antes, cofundador e CTO da 1.5°C, onde construí uma plataforma de IA que protege 40 milhões de hectares contra incêndios florestais.">
-<meta name="twitter:image" content="https://antonioleblanc.com/assets/images/og/home-pt.jpg?v=2">
+<meta name="twitter:description" content="Senior AI Engineer na TRM Labs. Antes, cofundador e CTO da 1.5°C, onde construí uma plataforma de IA contra incêndios florestais.">
+<meta name="twitter:image" content="https://antonioleblanc.com/assets/images/og/home-pt.jpg?v=3">
 
 <script type="application/ld+json">
 {
@@ -126,12 +126,6 @@
     /* ember stage */
     .stage { margin: clamp(10px, 1.4vw, 20px) var(--gutter) 0; background: linear-gradient(180deg, #b83600 0%, #8f2600 100%); position: relative; overflow: hidden; }
 
-    .gauges { display: grid; grid-template-columns: repeat(3, 1fr); margin: 40px clamp(16px, 5vw, 72px) 0; border-top: 1px solid rgba(244, 235, 224, .3); }
-    .gauge { padding: 22px 18px 0 0; }
-    .gauge + .gauge { padding-left: 18px; border-left: 1px solid rgba(244, 235, 224, .3); }
-    .gauge .n { font-family: var(--display); font-weight: 200; font-size: clamp(64px, 9vw, 136px); line-height: .9; }
-    .gauge .n small { font-size: .4em; font-weight: 300; }
-    .gauge p { font-size: 12.5px; margin-top: 10px; max-width: 260px; }
 
     .rows { padding: 90px 0 30px; }
     .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: 0 0 0 clamp(16px, 5vw, 72px); margin-bottom: 72px; }
@@ -141,8 +135,6 @@
     .row h3 { font-family: var(--display); font-weight: 300; font-size: clamp(32px, 3.6vw, 50px); line-height: .98; margin-bottom: 16px; text-transform: uppercase; }
     .row p { font-size: 13.5px; max-width: 380px; }
     .row p + p { margin-top: 10px; }
-    .row .stat { font-family: var(--mono); font-size: 11.5px; margin-top: 16px; color: rgba(244, 235, 224, .8); }
-    .row .stat b { color: var(--ink); }
     .row .go { display: inline-block; margin-top: 20px; }
     /* cada card antecipa a cor da página do projeto, só como acento: quadrado do rótulo, fio da imagem, paleta do dither e hover do botão */
     .row.p-pantera { --proj: #e3a83c; --proj-rgb: 227, 168, 60; }
@@ -174,7 +166,7 @@
     section.night h2 { font-size: clamp(56px, 12vw, 190px); }
     /* track record: linha do tempo por ano + bloco "além de CTO" */
     .tl-track { margin-top: 60px; }
-    .tl { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+    .tl { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
     .tl::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--flame); transform-origin: left; transform: scaleX(var(--p, 1)); }
     .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--ink-20); }
     .tl li { list-style: none; position: relative; padding: 30px 20px 0 0; }
@@ -195,13 +187,6 @@
     .tl.anim li.now.on .y { color: var(--gold); }
     .tl-track.pin { height: calc(var(--tlh) + 45vh); }
     .tl-track.pin .tl { position: sticky; top: calc(50vh - var(--tlh) / 2); }
-    .beyond { max-width: 1180px; margin: 90px auto 0; border-top: 1px solid var(--flame); padding-top: 26px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 80px); }
-    .beyond .label { color: var(--flame); }
-    .beyond h3 { font-family: var(--display); font-weight: 300; text-transform: uppercase; font-size: clamp(40px, 4.8vw, 70px); line-height: .95; margin-top: 16px; text-wrap: balance; }
-    .beyond ul { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink-20); align-self: start; }
-    .beyond li { list-style: none; padding: 18px 18px 18px 0; border-bottom: 1px solid var(--ink-20); }
-    .beyond li b { display: block; font-family: var(--display); font-weight: 300; font-size: clamp(24px, 2.2vw, 32px); text-transform: uppercase; line-height: 1; }
-    .beyond li span { display: block; font-size: 14px; color: var(--ink-60); margin-top: 8px; }
 
     .who { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
     .who figure { margin: 0; position: relative; border: 1px solid var(--ink-20); }
@@ -232,10 +217,8 @@
 
     /* desktop: corpo dos blocos um pouco maior */
     @media (min-width: 821px) {
-      .gauge p { font-size: 14px; }
       .row p { font-size: 15.5px; max-width: 420px; }
-      .row .stat { font-size: 12.5px; }
-      .tl p, .beyond li span { font-size: 15px; }
+      .tl p { font-size: 15px; }
       .who li { font-size: 16px; }
       .contact-body { max-width: 600px; font-size: 17px; }
       /* no wide o quadrado passaria de 1000px de altura: trava a altura e o card vira paisagem, anel no centro e fluxo nas laterais */
@@ -245,8 +228,6 @@
       nav.top { grid-template-columns: 1fr auto; }
       nav.top .side { gap: 16px; }
       nav.top .sigil { display: none; }
-      .gauges { grid-template-columns: 1fr; }
-      .gauge + .gauge { padding-left: 0; border-left: 0; border-top: 1px solid rgba(244, 235, 224, .3); margin-top: 22px; }
       .row, .row.flip { grid-template-columns: 1fr; padding: 0 var(--gutter); }
       .row.flip .copy { order: 0; }
       .ring figure { width: 17%; }
@@ -260,7 +241,6 @@
       .tl li p { padding-top: 6px; }
       .tl .y { font-size: 40px; }
       .tl p { margin-top: 0; }
-      .beyond { grid-template-columns: 1fr; margin-top: 60px; gap: 24px; }
       .who { grid-template-columns: 1fr; }
       .who li { grid-template-columns: 110px 1fr; }
       .hero { min-height: 86svh; }
@@ -294,27 +274,21 @@
           </div>
         </nav>
         <div class="inner">
-          <div class="label">Rio de Janeiro · Clima, energia e IA</div>
+          <div class="label">Rio de Janeiro</div>
           <h1 class="display">Antonio Leblanc</h1>
-          <p class="lede">Construí uma plataforma de IA <b>que protege 40 milhões de hectares contra incêndios florestais.</b></p>
+          <p class="lede">Coloco IA pra rodar onde errar custa caro. <b>Hoje na TRM Labs; antes, incêndios florestais na 1.5°C.</b></p>
           <div class="btns">
-            <a class="btn" href="/assets/cv/antonio-leblanc-curriculo.pdf">Currículo</a>
             <a class="btn primary" href="#contact">Fale comigo</a>
           </div>
         </div>
       </header>
-      <div class="gauges reveal" role="group" aria-label="Escala">
-        <div class="gauge"><div class="n">190</div><p>Câmeras · 150 HaaS + 40 SaaS</p></div>
-        <div class="gauge"><div class="n">98<small>%</small></div><p>Dos incêndios em produção que nossa IA vê antes de uma pessoa</p></div>
-        <div class="gauge"><div class="n">9</div><p>Agentes de IA em produção · supervisão humana</p></div>
-      </div>
 
       <div class="rows">
         <div class="row p-pantera reveal">
           <div class="copy">
             <div class="label">01 — Pantera</div>
-            <h3>Detecção, risco,<br />resposta, impacto</h3>
-            <p>A plataforma de IA contra incêndios florestais que liderei de ponta a ponta como CTO da 1.5°C — câmeras em campo, imagens de satélite e modelos de risco de incêndio numa operação só.</p>
+            <h3>Do risco<br />à resposta</h3>
+            <p>A plataforma de IA contra incêndios florestais que construí como CTO da 1.5°C. Protege 40 milhões de hectares.</p>
             <a class="btn go" href="/pt/projects/pantera/">Ler a história completa ↗</a>
           </div>
           <a class="art" href="/pt/projects/pantera/" tabindex="-1" aria-hidden="true">
@@ -325,9 +299,8 @@
         <div class="row flip p-agents reveal">
           <div class="copy">
             <div class="label">02 — Agentes</div>
-            <h3>Nove agentes,<br />uma empresa</h3>
-            <p>Agentes de IA plugados na ferramenta que cada área já usa: Zendesk, Pipedrive, GitHub, AWS. Cada um tem uma pessoa responsável, e nada entra em produção sem alguém mandar.</p>
-            <p class="stat"><b>1/3</b> da empresa usa · <b>520</b> PRs mergeadas · <b>35</b> repositórios</p>
+            <h3>Quem manda<br />é uma pessoa</h3>
+            <p>Na 1.5°C, coloquei agentes de IA dentro das ferramentas que cada time já usava. Cada um tinha uma pessoa responsável.</p>
             <a class="btn go" href="/pt/projects/agents/">Ler a história completa ↗</a>
           </div>
           <a class="art sq" href="/pt/projects/agents/" tabindex="-1" aria-hidden="true">
@@ -351,7 +324,7 @@
           <div class="copy">
             <div class="label">03 — ForeFire</div>
             <h3>Para onde<br />o fogo vai</h3>
-            <p>O simulador open-source de propagação de incêndio do CNRS. Mantenho fora do meu trabalho na 1.5°C e sou coautor do <a href="https://doi.org/10.21105/joss.08680" target="_blank" rel="noopener" class="u">artigo no JOSS</a>.</p>
+            <p>O simulador open source de incêndios florestais do CNRS. Ajudo a manter o projeto e sou coautor do <a href="https://doi.org/10.21105/joss.08680" target="_blank" rel="noopener" class="u">artigo na JOSS</a>.</p>
             <a class="btn go" href="/pt/projects/forefire/">Ler a história completa ↗</a>
           </div>
           <a class="art" href="/pt/projects/forefire/" tabindex="-1">
@@ -370,24 +343,9 @@
       <div class="tl-track">
       <ol class="tl reveal" aria-label="Trajetória">
         <li><span class="y">2019</span><p>Entrei na <a href="https://umgrauemeio.com/" target="_blank" rel="noopener" class="u">1.5°C</a> como estagiário. No ano seguinte, precisei assumir como CTO quando o engenheiro fundador saiu.</p></li>
-        <li><span class="y">2021</span><p>Primeira implantação, no nosso maior cliente, ganho em concorrência. Fui a campo e subi nas torres.</p></li>
         <li><span class="y">2023</span><p>Captamos R$ 18 milhões. Fiz a defesa técnica junto aos investidores.</p></li>
-        <li><span class="y">2025</span><p>Virei mantenedor do ForeFire, onde contribuía desde 2022, e coautor do <a href="https://doi.org/10.21105/joss.08680" target="_blank" rel="noopener" class="u">paper na JOSS</a>.</p></li>
-        <li><span class="y">2026</span><p>Agentes de IA em produção no <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener" class="u">Hermes</a>, usados por um terço da empresa.</p></li>
         <li class="now"><span class="y">Hoje</span><p>Senior AI Engineer na <a href="https://www.trmlabs.com/" target="_blank" rel="noopener" class="u">TRM Labs</a>.</p></li>
       </ol>
-      </div>
-      <div class="beyond reveal">
-        <div>
-          <div class="label">Além de CTO</div>
-          <h3>Liderei quatro áreas e passei todas adiante</h3>
-        </div>
-        <ul>
-          <li><b>Sucesso do Cliente</b><span>Organizei a documentação de CS.</span></li>
-          <li><b>Suporte</b><span>Organizei o sistema de chamados.</span></li>
-          <li><b>Marketing</b><span>Cobri a área entre contratações.</span></li>
-          <li><b>RH</b><span>Liderei por dois anos.</span></li>
-        </ul>
       </div>
     </section>
 
@@ -401,9 +359,9 @@
           <div class="label" style="margin-bottom:22px">Sobre mim</div>
           <h2 class="display reveal">Fora do trabalho</h2>
           <ul class="reveal">
-            <li><span>Esportes</span><p>Maratonista, RP de 3:23. Vice-campeão do Duathlon Rio na categoria 24 anos.</p></li>
-            <li><span>Música</span><p>Dez anos de estudo formal de piano, violão autodidata e saxofone num bloco de Carnaval — onde montei o <a href="/amores-liquidos/" target="_blank" rel="noopener" class="u">player de partituras</a> do grupo.</p></li>
-            <li><span>Projetos paralelos</span><p>Um hábito paralelo de transformar dados públicos em ferramenta: um mapa interativo do sistema elétrico brasileiro (<a href="/brasil-grid/" target="_blank" rel="noopener" class="u">brasil-grid</a>) e um agregador de dados abertos do Congresso (<a href="https://fichadopolitico.com.br/" target="_blank" rel="noopener" class="u">fichadopolitico</a>).</p></li>
+            <li><span>Esportes</span><p>Maratonista, RP de 3:23.</p></li>
+            <li><span>Música</span><p>Piano, violão e saxofone num bloco de Carnaval, onde montei o <a href="/amores-liquidos/" target="_blank" rel="noopener" class="u">player de partituras</a> do grupo.</p></li>
+            <li><span>Projetos paralelos</span><p>Ferramentas com dados públicos: um mapa do sistema elétrico brasileiro (<a href="/brasil-grid/" target="_blank" rel="noopener" class="u">brasil-grid</a>) e um agregador de dados do Congresso (<a href="https://fichadopolitico.com.br/" target="_blank" rel="noopener" class="u">fichadopolitico</a>).</p></li>
           </ul>
         </div>
       </div>
@@ -413,11 +371,10 @@
     <section class="night center" id="contact">
       <div class="label" style="margin-bottom:22px">Contato</div>
       <h2 class="display reveal">Fale comigo</h2>
-      <p class="contact-body">Se você está construindo algo ambicioso em IA, clima ou tecnologia de interesse público, me escreva. Quero saber o que é.</p>
+      <p class="contact-body">Quer conversar sobre incêndios florestais, open source ou agentes de IA? Me escreva.</p>
       <div class="btns">
         <a class="btn" href="https://github.com/antonio-leblanc" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/antonio-leblanc/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="/assets/cv/antonio-leblanc-curriculo.pdf">Currículo</a>
         <a class="btn primary" href="mailto:contact@antonioleblanc.com">Email</a>
       </div>
     </section>
@@ -425,7 +382,7 @@
 
   <footer>
     <div>
-      <div class="label" style="margin-bottom:12px;color:var(--ink-60)">Rio de Janeiro · Clima, energia e IA</div>
+      <div class="label" style="margin-bottom:12px;color:var(--ink-60)">Rio de Janeiro</div>
       <div class="display">Antonio Leblanc</div>
     </div>
     <nav class="label">

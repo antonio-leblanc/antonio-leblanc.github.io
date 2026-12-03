@@ -52,12 +52,12 @@
 <script>
   var T = {
     home: {
-      en: { eyebrow: 'Rio de Janeiro · Climate, energy &amp; AI', title: 'Antonio Leblanc',
-            lede: 'I built an AI platform <b>that protects 40 million hectares from wildfires.</b>',
-            g: [['190', 'Cameras in the field'], ['98<small>%</small>', 'Of fires: our AI sees them first'], ['9', 'AI agents in production']] },
-      pt: { eyebrow: 'Rio de Janeiro · Clima, energia e IA', title: 'Antonio Leblanc',
-            lede: 'Construí uma plataforma de IA <b>que protege 40 milhões de hectares contra incêndios.</b>',
-            g: [['190', 'Câmeras em campo'], ['98<small>%</small>', 'Dos incêndios: nossa IA vê primeiro'], ['9', 'Agentes de IA em produção']] }
+      en: { eyebrow: 'Rio de Janeiro', title: 'Antonio Leblanc',
+            lede: 'I put AI to work where mistakes are expensive. <b>Now at TRM Labs; before that, wildfires at 1.5°C.</b>',
+            g: [] },
+      pt: { eyebrow: 'Rio de Janeiro', title: 'Antonio Leblanc',
+            lede: 'Coloco IA pra rodar onde errar custa caro. <b>Hoje na TRM Labs; antes, incêndios florestais na 1.5°C.</b>',
+            g: [] }
     },
     pantera: {
       en: { eyebrow: '01 — Wildfire AI · 1.5°C', title: 'Pantera',
@@ -66,10 +66,10 @@
             g: [['190', 'Câmeras na rede'], ['40<small>M+</small>', 'Hectares monitorados'], ['98<small>%</small>', 'Dos incêndios: nossa IA vê primeiro']] }
     },
     agents: {
-      en: { eyebrow: '02 — On Hermes · in production', title: 'Production Agents',
-            g: [['9', 'Agents, one control plane'], ['1/3', 'Of the company uses them'], ['520', 'PRs merged across 35 repos']] },
-      pt: { eyebrow: '02 — No Hermes · em produção', title: 'Agentes em produção',
-            g: [['9', 'Agentes, um control plane'], ['1/3', 'Da empresa usa'], ['520', 'PRs mergeadas em 35 repositórios']] }
+      en: { eyebrow: '02 — On Hermes · 1.5°C', title: 'Production Agents',
+            g: [['1/3', 'Of the company used them'], ['520', 'PRs merged across 35 repos']] },
+      pt: { eyebrow: '02 — No Hermes · 1.5°C', title: 'Agentes em produção',
+            g: [['1/3', 'Da empresa usava'], ['520', 'PRs mergeadas em 35 repositórios']] }
     },
     forefire: {
       en: { eyebrow: '03 — Open source · CNRS / Université de Corse', title: 'ForeFire',
@@ -82,9 +82,14 @@
   document.getElementById('title').innerHTML = T.title;
   if (T.lede) document.getElementById('lede').innerHTML = T.lede; else document.getElementById('lede').remove();
   if (P === 'home') { document.getElementById('who').textContent = ''; document.body.classList.add('home'); }
-  document.getElementById('gauges').innerHTML = T.g.map(function (g) {
-    return '<div class="gauge"><div class="n">' + g[0] + '</div><p>' + g[1] + '</p></div>';
-  }).join('');
+  var gauges = document.getElementById('gauges');
+  if (!T.g.length) gauges.remove();
+  else {
+    gauges.style.gridTemplateColumns = 'repeat(' + T.g.length + ', 1fr)';
+    gauges.innerHTML = T.g.map(function (g) {
+      return '<div class="gauge"><div class="n">' + g[0] + '</div><p>' + g[1] + '</p></div>';
+    }).join('');
+  }
   /* home: a mesma foto de campo em dither do hero; projetos: a fumaça procedural de cada página */
   var bg = document.getElementById('bg');
   if (P === 'home') { bg.dataset.src = '../../assets/images/projects/pantera-detection-field.webp'; }
