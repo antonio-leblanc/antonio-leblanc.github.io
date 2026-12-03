@@ -1,6 +1,6 @@
 # antonioleblanc.com
 
-Site pessoal do Antonio Leblanc — Co-Founder & CTO @ 1.5°C.
+Site pessoal do Antonio Leblanc — AI engineer @ TRM Labs (antes, Co-Founder & CTO @ 1.5°C).
 
 **No ar:** https://antonioleblanc.com
 
