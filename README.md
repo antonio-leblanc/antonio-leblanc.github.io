@@ -6,7 +6,7 @@ Site pessoal do Antonio Leblanc — AI with a mission. Hoje na TRM Labs; antes, 
 
 ## Como funciona
 
-Estático puro, sem build de deploy. GitHub Pages serve o `main` direto da raiz. A edição oficial é a **ember** (fonte Antonio + Archivo, dither e fumaça), na raiz e em `/pt/`. A home é azul elétrico, com terminalzinho no topo e ciano de realce; a brasa fica no capítulo do Pantera e na página dele.
+Estático puro, sem build de deploy. GitHub Pages serve o `main` direto da raiz. A edição oficial é a **ember** (fonte Antonio + Archivo, dither e fumaça), na raiz e em `/pt/`. A home conta uma história: começa na brasa e termina em azul elétrico no Contact (ciano, terminalzinho, fumaça azul).
 
 | Arquivo | O quê |
 |---|---|

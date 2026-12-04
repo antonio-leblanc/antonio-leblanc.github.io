@@ -1,5 +1,5 @@
 /* Fumaça em fluido WebGL que reage ao mouse no hero e no Contact da home (referência: fundo do teknium.io).
-   O rastro nasce quente (rampa --trail-4 → --trail-1 da página), esfria em fumaça e sobe sozinho; tudo sai em dither de Bayer,
+   O rastro nasce quente (rampa --trail-4 → --trail-1 do bloco), esfria em fumaça e sobe sozinho; tudo sai em dither de Bayer,
    no mesmo passo de pixel do dither da home. Sem WebGL2 ou com prefers-reduced-motion, nada muda na página.
    Pausa fora da tela e só começa depois que a página carregou. */
 (function () {
@@ -41,8 +41,9 @@
       ' o=vec4(c*a,a); }'
   };
 
-  function rgb(v) {
-    v = getComputedStyle(document.documentElement).getPropertyValue(v).trim().replace('#', '');
+  // cores lidas do bloco que recebe a fumaça: o hero e o contato podem ter rampas diferentes
+  function rgb(el, v) {
+    v = getComputedStyle(el).getPropertyValue(v).trim().replace('#', '');
     return [0, 2, 4].map(function (i) { return parseInt(v.substr(i, 2), 16) / 255; });
   }
 
@@ -50,7 +51,7 @@
     var gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
     if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw new Error('sem WebGL2 com float');
     this.gl = gl; this.c = canvas; this.host = host; this.opt = opt; this.on = false; this.last = 0; this.next = 0;
-    this.pal = { cSmoke: rgb('--smoke'), c1: rgb('--trail-1'), c2: rgb('--trail-2'), c3: rgb('--trail-3'), c4: rgb('--trail-4') };
+    this.pal = { cSmoke: rgb(host, '--smoke'), c1: rgb(host, '--trail-1'), c2: rgb(host, '--trail-2'), c3: rgb(host, '--trail-3'), c4: rgb(host, '--trail-4') };
 
     var buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -79,7 +80,7 @@
       self.on = en[0].isIntersecting;
       if (self.on) { self.last = performance.now(); requestAnimationFrame(self.frame.bind(self)); }
     }).observe(host);
-    for (var i = 0; i < 3; i++) this.ember(true);
+    for (var i = 0; i < 3 * (opt.burst || 1); i++) this.ember(true);
   }
 
   Fluid.prototype.shader = function (type, src) {
@@ -150,16 +151,16 @@
     this.run('splat', { uTarget: this.dye.r, aspect: aspect, point: [x, y], radius: r, color: color }, this.dye.w); this.dye.swap();
   };
 
-  // brasa solta subindo do pé da seção, pra ter vida sem mouse (e no celular)
+  // brasa solta subindo do pé da seção, pra ter vida sem mouse (e no celular); amp e size deixam um bloco mais intenso que outro
   Fluid.prototype.ember = function (big) {
-    var x = .1 + Math.random() * .8;
-    this.splat(x, .02, (Math.random() - .5) * 120, 160 + Math.random() * 140, [big ? .35 : .2, big ? .6 : .4, 0, 0], big ? .003 : .0015);
+    var x = .1 + Math.random() * .8, a = this.opt.amp || 1, r = this.opt.size || 1;
+    this.splat(x, .02, (Math.random() - .5) * 120 * r, (160 + Math.random() * 140) * r, [(big ? .35 : .2) * a, (big ? .6 : .4) * a, 0, 0], (big ? .003 : .0015) * r);
   };
 
   Fluid.prototype.frame = function (now) {
     if (!this.on) return;
     var dt = Math.min((now - this.last) / 1000, 1 / 30); this.last = now;
-    if (now > this.next) { this.ember(false); this.next = now + this.opt.interval * (.6 + Math.random() * .8); }
+    if (now > this.next) { for (var b = 0; b < (this.opt.burst || 1); b++) this.ember(false); this.next = now + this.opt.interval * (.6 + Math.random() * .8); }
     var v = this.vel, d = this.dye, p = this.pr;
 
     this.run('curl', { uVel: v.r }, this.cu);
@@ -169,7 +170,7 @@
     for (var i = 0; i < 20; i++) { this.run('press', { uP: p.r, uDiv: this.dv }, p.w); p.swap(); }
     this.run('grad', { uP: p.r, uVel: v.r }, v.w); v.swap();
     this.run('advect', { uVel: v.r, uSrc: v.r, velTexel: v.r.tx, dt: dt, diss: [.25, .25, 0, 0] }, v.w); v.swap();
-    this.run('advect', { uVel: v.r, uSrc: d.r, velTexel: v.r.tx, dt: dt, diss: [.6, 3.2, 0, 0] }, d.w); d.swap();
+    this.run('advect', { uVel: v.r, uSrc: d.r, velTexel: v.r.tx, dt: dt, diss: [this.opt.smokeDiss || .6, this.opt.heatDiss || 3.2, 0, 0] }, d.w); d.swap();
 
     var s = this.pal;
     this.run('show', { uDye: d.r, cSmoke: s.cSmoke, c1: s.c1, c2: s.c2, c3: s.c3, c4: s.c4, maxA: this.opt.maxA }, null);
