@@ -6,7 +6,7 @@ Site pessoal do Antonio Leblanc — AI with a mission. Hoje na TRM Labs; antes, 
 
 ## Como funciona
 
-Estático puro, sem build de deploy. GitHub Pages serve o `main` direto da raiz. A edição oficial é a **ember** (fonte Antonio + Archivo, brasa e fumaça), na raiz e em `/pt/`.
+Estático puro, sem build de deploy. GitHub Pages serve o `main` direto da raiz. A edição oficial é a **ember** (fonte Antonio + Archivo, dither e fumaça), na raiz e em `/pt/`. A home é azul elétrico, com terminalzinho no topo e ciano de realce; a brasa fica no capítulo do Pantera e na página dele.
 
 | Arquivo | O quê |
 |---|---|
@@ -19,7 +19,7 @@ Estático puro, sem build de deploy. GitHub Pages serve o `main` direto da raiz.
 | `alt/`, `pt/alt/` | stubs de redirect dos endereços antigos da edição ember pra raiz |
 | `assets/css/ember-project.css`, `ember-agents.css` | CSS da ember nas páginas de projeto (a home tem o CSS dentro do template) |
 | `assets/js/ember-atmo.js` | fumaça/atmosfera em canvas da ember; respeita `prefers-reduced-motion` |
-| `assets/js/ember-fluid.js` | fumaça em fluido WebGL que segue o mouse no hero e no Contact da home, em dither na paleta da ember; começa depois do `load`, pausa fora da tela, some sem WebGL2 ou com `prefers-reduced-motion` |
+| `assets/js/ember-fluid.js` | fumaça em fluido WebGL que segue o mouse no hero e no Contact da home, em dither na paleta que a página define em `--trail-1..4` e `--smoke`; começa depois do `load`, pausa fora da tela, some sem WebGL2 ou com `prefers-reduced-motion` |
 | `assets/js/lang-redirect.js` | redireciona pro idioma do navegador |
 | `assets/js/forefire-live.js` | desenha o incêndio ao vivo da página do ForeFire sobre os tiles de satélite da Esri (carregados ao vivo, nunca salvos no repo — termos da Esri); começa quando o quadro aparece, pausa fora da tela, e com `prefers-reduced-motion` mostra o fogo já terminado |
 | `assets/forefire/` | o ForeFire de verdade em WebAssembly (`forefire.js` + `forefire.wasm`), `ostriconi.bin` (combustível + relevo de Ostriconi, Córsega), `live-core.js` (cenário e Rothermel) e `live-worker.js` (calcula cada fogo numa instância WASM nova, porque o ForeFire guarda a sessão em estado estático). Build do fork `antonio-leblanc/forefire`, branch `feat/wasm-on-dev` (commit `a466848`): `emcmake cmake -S . -B build-wasm -DCMAKE_BUILD_TYPE=Release && cmake --build build-wasm`, com emsdk 6.0.6, e copiar `bin/forefire.mjs` como `forefire.js` |

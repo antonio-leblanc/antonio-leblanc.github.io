@@ -1,5 +1,5 @@
 /* Fumaça em fluido WebGL que reage ao mouse no hero e no Contact da home (referência: fundo do teknium.io).
-   O rastro nasce quente (ouro → chama → brasa), esfria em fumaça e sobe sozinho; tudo sai em dither de Bayer,
+   O rastro nasce quente (rampa --trail-4 → --trail-1 da página), esfria em fumaça e sobe sozinho; tudo sai em dither de Bayer,
    no mesmo passo de pixel do dither da home. Sem WebGL2 ou com prefers-reduced-motion, nada muda na página.
    Pausa fora da tela e só começa depois que a página carregou. */
 (function () {
@@ -30,7 +30,7 @@
       'void main(){ float L=texture(uP,vL).x,R=texture(uP,vR).x,T=texture(uP,vT).x,B=texture(uP,vB).x; o=vec4((L+R+B+T-texture(uDiv,vUv).x)*.25,0.,0.,1.); }',
     grad: 'uniform sampler2D uP, uVel;' +
       'void main(){ float L=texture(uP,vL).x,R=texture(uP,vR).x,T=texture(uP,vT).x,B=texture(uP,vB).x; o=vec4(texture(uVel,vUv).xy-vec2(R-L,T-B),0.,1.); }',
-    // r = fumaça, g = calor. Calor vira a rampa da brasa; fumaça vira --smoke com alfa em 3 degraus. Tudo em Bayer 4x4.
+    // r = fumaça, g = calor. Calor vira a rampa --trail-1..4 da página; fumaça vira --smoke com alfa em 3 degraus. Tudo em Bayer 4x4.
     show: 'uniform sampler2D uDye; uniform vec3 cSmoke, c1, c2, c3, c4; uniform float maxA;' +
       'const float M[16]=float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);' +
       'void main(){ ivec2 q=ivec2(mod(gl_FragCoord.xy,4.)); float th=(M[q.x+q.y*4]+.5)/16.;' +
@@ -50,7 +50,7 @@
     var gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
     if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw new Error('sem WebGL2 com float');
     this.gl = gl; this.c = canvas; this.host = host; this.opt = opt; this.on = false; this.last = 0; this.next = 0;
-    this.pal = { cSmoke: rgb('--smoke'), c1: rgb('--ember-deep'), c2: rgb('--ember'), c3: rgb('--flame'), c4: rgb('--gold') };
+    this.pal = { cSmoke: rgb('--smoke'), c1: rgb('--trail-1'), c2: rgb('--trail-2'), c3: rgb('--trail-3'), c4: rgb('--trail-4') };
 
     var buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
