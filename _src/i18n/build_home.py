@@ -8,12 +8,9 @@ import json, os
 SP = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(SP))
 
-# home oficial e edição standard (/standard/, noindex, fora do sitemap)
 TARGETS = [
     ('home.template.html', 'en.json', os.path.join(ROOT, 'index.html')),
     ('home.template.html', 'pt.json', os.path.join(ROOT, 'pt', 'index.html')),
-    ('home-standard.template.html', 'en-standard.json', os.path.join(ROOT, 'standard', 'index.html')),
-    ('home-standard.template.html', 'pt-standard.json', os.path.join(ROOT, 'pt', 'standard', 'index.html')),
 ]
 
 for tpl_file, data_file, out_path in TARGETS:
